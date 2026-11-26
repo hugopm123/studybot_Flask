@@ -52,6 +52,13 @@ source .venv/bin/activate   # En Windows: .venv\Scripts\activate
 python app.py
 ```
 
+## Despliegue en Render
+
+El proyecto incluye `gunicorn` en `requirements.txt` y `.python-version` (`3.12.8`) para desplegar en Render (Web Service):
+
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1`
+
 **No necesitas ejecutar el notebook, entrenar ni descargar datos de Kaggle para usar la aplicación.** El archivo `studybot_model.joblib` está incluido. Mantén las versiones indicadas al cargarlo y utiliza únicamente artefactos joblib de confianza.
 
 ## Variables y flujo de predicción
