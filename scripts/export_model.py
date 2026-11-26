@@ -38,8 +38,6 @@ def main():
         'dataset_sha256': hashlib.sha256(dataset.read_bytes()).hexdigest(),
         'model_sha256': hashlib.sha256(destination.read_bytes()).hexdigest(),
     }
-    (ROOT / 'evidence' / 'model_metadata.json').write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

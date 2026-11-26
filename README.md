@@ -84,7 +84,7 @@ No hay `fit()` ni reglas manuales de clasificación en el flujo de inferencia. N
 
 El repositorio original incluía el entrenamiento en `Proyecto_InteligenciaArtificial (1).ipynb`, pero **no contenía un archivo de modelo entrenado**. Se reconstruyó el artefacto fuera de Flask con el procedimiento original: `SVC(kernel='linear')`, 80/20, `random_state=42`, `stratify=y`, Dataset v1.0 local, sin escalado. Solo se conservaron los nombres en el DataFrame en vez de convertirlo a NumPy; esto no cambia los valores ni el entrenamiento.
 
-El script independiente `scripts/export_model.py` documenta esa reconstrucción, guarda el SVM con joblib, lo recarga y verifica que sus predicciones sobre las 13 filas de prueba coincidan con las anteriores al guardado. Los metadatos y hashes están en `evidence/model_metadata.json`. Es una reproducción del procedimiento, no un archivo recuperado de la sesión original del notebook.
+El script independiente `scripts/export_model.py` documenta esa reconstrucción, guarda el SVM con joblib, lo recarga y verifica que sus predicciones sobre las 13 filas de prueba coincidan con las anteriores al guardado. Es una reproducción del procedimiento, no un archivo recuperado de la sesión original del notebook.
 
 Solo si quieres reconstruir el artefacto de forma explícita, fuera del servidor:
 
@@ -94,16 +94,21 @@ python scripts/export_model.py
 
 La copia del dataset proviene de [Dataset v1.0 en Kaggle](https://www.kaggle.com/datasets/schiaffino89/lugares-aptos-para-trabajar). El análisis de la segunda entrega permanece en el notebook y `README- knn-lugares-aptos.md`; sus dependencias separadas están en `requirements-notebook.txt`.
 
-## Pruebas y evidencia
+## Capturas de los tres ejemplos
 
-```bash
-python -m unittest discover -s tests -v
-python scripts/record_evidence.py
-```
+Capturas tomadas de la [aplicación publicada en Render](https://studybot-flask.onrender.com/) el 26 de noviembre de 2026, con el frontend actualizado de casillas de selección. Muestran las 11 características seleccionadas y el resultado del modelo guardado.
 
-La evidencia de las tres combinaciones incluye todas las entradas, resultado, interpretación y margen del SVM en `evidence/predictions.json`, y la respuesta HTML de cada POST en `evidence/prueba_1.html`, `prueba_2.html` y `prueba_3.html`. El resumen legible está en **`evidence/PRUEBAS.md`**.
+**1. Laboratorio 4 de posgrado — APTO.** Las condiciones coinciden con los patrones aprendidos de lugares aptos.
 
-Las pruebas comprueban tres predicciones con el artefacto real, campos exactos, entradas ausentes/no numéricas/no finitas/fuera de dominio, ausencia de entrenamiento durante las peticiones y dependencia del resultado respecto a `model.predict()`.
+![Ejemplo 1: Laboratorio 4 de posgrado, entradas y resultado APTO](evidence/prueba_1.jpg)
+
+**2. Bancas verdes centro de idiomas — NO APTO.** El modelo rechaza este lugar con pocos servicios y sin soporte para trabajar.
+
+![Ejemplo 2: Bancas verdes centro de idiomas, entradas y resultado NO APTO](evidence/prueba_2.jpg)
+
+**3. Atrás de servicios — APTO, caso discutible.** Tiene soporte, pero no sombra, aire acondicionado ni enchufes. Su margen SVM es **0.001286**, muy cercano a la frontera de decisión en cero; no es una probabilidad.
+
+![Ejemplo 3: Atrás de servicios, entradas y resultado APTO cercano a la frontera](evidence/prueba_3.jpg)
 
 ## Respuestas breves
 
