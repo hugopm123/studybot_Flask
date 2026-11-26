@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyBot · Encuentra tu lugar</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="/">▦ StudyBot</a><span>DEL MODELO AL CAMPUS</span></header>
+    <section class="intro"><p class="eyebrow">UN LUGAR PARA CONCENTRARSE</p>
+      <h1>¿Aquí se puede<br>trabajar?</h1>
+      <p>Describe las condiciones de un lugar. StudyBot usará el modelo entrenado para predecir si es apto para trabajar durante 30 minutos.</p>
+    </section>
+    <div class="layout">
+      <section class="card">
+        <h2>Las condiciones del lugar</h2>
+        <p class="hint">Marca las características presentes en el lugar. Las casillas sin marcar se tomarán como ausentes.</p>
+        
+        <form method="post" action="/">
+          <div class="fields">
+          
+            <label class="check-item" for="silencio">
+              <input id="silencio" name="silencio" type="checkbox" value="1">
+              <input type="hidden" name="silencio" value="0">
+              <span>Silencio</span>
+            </label>
+          
+            <label class="check-item" for="sombra">
+              <input id="sombra" name="sombra" type="checkbox" value="1">
+              <input type="hidden" name="sombra" value="0">
+              <span>Sombra</span>
+            </label>
+          
+            <label class="check-item" for="aire_acondicionado">
+              <input id="aire_acondicionado" name="aire_acondicionado" type="checkbox" value="1">
+              <input type="hidden" name="aire_acondicionado" value="0">
+              <span>Aire acondicionado</span>
+            </label>
+          
+            <label class="check-item" for="soporte_para_trabajar">
+              <input id="soporte_para_trabajar" name="soporte_para_trabajar" type="checkbox" value="1">
+              <input type="hidden" name="soporte_para_trabajar" value="0">
+              <span>Soporte para trabajar</span>
+            </label>
+          
+            <label class="check-item" for="asientos">
+              <input id="asientos" name="asientos" type="checkbox" value="1" checked>
+              <input type="hidden" name="asientos" value="0">
+              <span>Asientos</span>
+            </label>
+          
+            <label class="check-item" for="asientos_comodos">
+              <input id="asientos_comodos" name="asientos_comodos" type="checkbox" value="1">
+              <input type="hidden" name="asientos_comodos" value="0">
+              <span>Asientos cómodos</span>
+            </label>
+          
+            <label class="check-item" for="enchufes">
+              <input id="enchufes" name="enchufes" type="checkbox" value="1">
+              <input type="hidden" name="enchufes" value="0">
+              <span>Enchufes</span>
+            </label>
+          
+            <label class="check-item" for="flujo_personas">
+              <input id="flujo_personas" name="flujo_personas" type="checkbox" value="1" checked>
+              <input type="hidden" name="flujo_personas" value="0">
+              <span>Flujo de personas</span>
+            </label>
+          
+            <label class="check-item" for="banos_cerca">
+              <input id="banos_cerca" name="banos_cerca" type="checkbox" value="1">
+              <input type="hidden" name="banos_cerca" value="0">
+              <span>Baños cerca</span>
+            </label>
+          
+            <label class="check-item" for="cafeteria_cerca">
+              <input id="cafeteria_cerca" name="cafeteria_cerca" type="checkbox" value="1">
+              <input type="hidden" name="cafeteria_cerca" value="0">
+              <span>Cafetería cerca</span>
+            </label>
+          
+            <label class="check-item" for="internet_wifi">
+              <input id="internet_wifi" name="internet_wifi" type="checkbox" value="1" checked>
+              <input type="hidden" name="internet_wifi" value="0">
+              <span>Internet Wi-Fi</span>
+            </label>
+          
+          </div>
+          <button type="submit">Evaluar lugar</button>
+        </form>
+      </section>
+      <aside class="card output" aria-live="polite">
+        <p class="eyebrow">PREDICCIÓN</p>
+        
+          <div class="result no"><span class="symbol">×</span><h2>NO APTO</h2></div>
+          <p>El modelo no identifica condiciones aptas para trabajar.</p>
+          <p class="hint">Puedes cambiar las opciones y evaluar otro lugar.</p>
+        
+        <div class="model-note"><strong>SVM lineal · Dataset v1.0</strong><p>Una predicción orienta, pero no garantiza las condiciones reales del lugar.</p></div>
+      </aside>
+    </div>
+    <footer>StudyBot · Aprendizaje Artificial · Universidad de Colima</footer>
+  </main>
+</body>
+</html>
