@@ -1,32 +1,38 @@
 <!doctype html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StudyBot · Encuentra tu lugar</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
   <main>
-    <header><a class="brand" href="/">▦ StudyBot</a><span>DEL MODELO AL CAMPUS</span></header>
-    <section class="intro"><p class="eyebrow">UN LUGAR PARA CONCENTRARSE</p>
+    <header><a class="brand" href="/">▦ StudyBot</a><span>DEL MODELO A PRODUCCIÓN</span></header>
+    <section class="intro">
+      <p class="eyebrow">UN LUGAR PARA CONCENTRARSE</p>
       <h1>¿Aquí se puede<br>trabajar?</h1>
-      <p>Describe las condiciones de un lugar. StudyBot usará el modelo entrenado para predecir si es apto para trabajar durante 30 minutos.</p>
+      <p>Describe las condiciones de un lugar. StudyBot usará el modelo entrenado para predecir si es apto para trabajar
+        durante 30 minutos.</p>
     </section>
     <div class="layout">
       <section class="card">
         <h2>Las condiciones del lugar</h2>
-        <p class="hint">Marca las características presentes en el lugar. Las casillas sin marcar se tomarán como ausentes.</p>
+        <p class="hint">Marca las características presentes en el lugar. Las casillas sin marcar se tomarán como
+          ausentes.</p>
         {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
         <form method="post" action="/">
           <div class="fields">
-          {% for name in features %}
+            {% for name in features %}
             <label class="check-item" for="{{ name }}">
-              <input id="{{ name }}" name="{{ name }}" type="checkbox" value="1"{% if values[name] == '1' %} checked{% endif %}>
+              <input id="{{ name }}" name="{{ name }}" type="checkbox" value="1" {% if values[name]=='1' %} checked{%
+                endif %}>
               <input type="hidden" name="{{ name }}" value="0">
               <span>{{ labels[name] }}</span>
             </label>
-          {% endfor %}
+            {% endfor %}
           </div>
           <button type="submit">Evaluar lugar</button>
         </form>
@@ -34,17 +40,25 @@
       <aside class="card output" aria-live="polite">
         <p class="eyebrow">PREDICCIÓN</p>
         {% if result %}
-          <div class="result {{ 'yes' if result == 'APTO' else 'no' }}"><span class="symbol">{{ '✓' if result == 'APTO' else '×' }}</span><h2>{{ result }}</h2></div>
-          <p>{{ 'El modelo identifica condiciones aptas para trabajar.' if result == 'APTO' else 'El modelo no identifica condiciones aptas para trabajar.' }}</p>
-          <p class="hint">Puedes cambiar las opciones y evaluar otro lugar.</p>
+        <div class="result {{ 'yes' if result == 'APTO' else 'no' }}"><span class="symbol">{{ '✓' if result == 'APTO'
+            else '×' }}</span>
+          <h2>{{ result }}</h2>
+        </div>
+        <p>{{ 'El modelo identifica condiciones aptas para trabajar.' if result == 'APTO' else 'El modelo no identifica
+          condiciones aptas para trabajar.' }}</p>
+        <p class="hint">Puedes cambiar las opciones y evaluar otro lugar.</p>
         {% else %}
-          <span class="symbol empty">?</span><h2>Tu próximo lugar<br>empieza aquí.</h2>
-          <p>Marca las características del lugar para obtener una predicción.</p>
+        <span class="symbol empty">?</span>
+        <h2>Tu próximo lugar<br>empieza aquí.</h2>
+        <p>Marca las características del lugar para obtener una predicción.</p>
         {% endif %}
-        <div class="model-note"><strong>SVM lineal · Dataset v1.0</strong><p>Una predicción orienta, pero no garantiza las condiciones reales del lugar.</p></div>
+        <div class="model-note"><strong>SVM lineal · Dataset v1.0</strong>
+          <p>Una predicción orienta, pero no garantiza las condiciones reales del lugar.</p>
+        </div>
       </aside>
     </div>
     <footer>StudyBot · Aprendizaje Artificial · Universidad de Colima</footer>
   </main>
 </body>
+
 </html>

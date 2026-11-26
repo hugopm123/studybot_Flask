@@ -112,16 +112,14 @@ Capturas tomadas de la [aplicación publicada en Render](https://studybot-flask.
 
 ## Respuestas breves
 
-**1. ¿Qué contiene studybot_model.joblib?** El objeto SVC lineal entrenado: vectores de soporte, coeficientes, intercepto, clases, parámetros y nombres de las 11 características. En este caso no contiene un escalador porque no se utilizó en el entrenamiento.
+**1. ¿Qué contiene studybot_model.joblib?** Contiene el objeto SVC lineal entrenado: vectores de soporte, coeficientes, intercepto, clases, parámetros y nombres de las 11 características.
 
-**2. ¿Por qué no ejecutar fit() dentro de la aplicación?** La aplicación debe reutilizar lo que el modelo ya aprendió. Entrenarlo en las peticiones consume recursos, puede cambiar su comportamiento y deja de ser inferencia reproducible con el artefacto entregado.
+**2. ¿Por qué no ejecutar fit() dentro de la aplicación?** si se ejecuta se estaria reentranado, lo cual no queremos.
 
-**3. ¿Por qué usar exactamente el mismo preprocesamiento?** El modelo aprendió con una representación concreta. Cambiar orden, codificación o escala modifica el significado de las entradas y puede producir predicciones incorrectas. Aquí se conservan los 11 valores binarios sin escalado.
+**3. ¿Por qué usar exactamente el mismo preprocesamiento?** Al reentrenarse el modelo puede tener variaciones por lo que lo ideal es usar el entreneado previmente en la parcial pasada.
 
-**4. ¿Qué diferencia hay entre Flask local y un despliegue real?** Localmente el servidor se ejecuta en tu equipo y se accede mediante localhost. En producción la aplicación funciona en infraestructura accesible a los usuarios, con un servidor WSGI de producción, HTTPS, configuración, supervisión y gestión de recursos; el servidor de desarrollo de Flask no está preparado para ese uso.
+**4. ¿Qué diferencia hay entre Flask local y un despliegue real?** En local flask corre en mi maquina, en produccion el servicio corre en un servidor en la nube, con gunicorn, https, si se quisiera desarrollar localmente en produccion daria error ya que el entorno es diferente y no esta preparado, por lo que se se tiene que modificar para incluir gunircon y hacer que funcione, ademas de al correrlo local la misma terminal arroja un mensaje diciendo que en produccion uses WSGI y que el servidor en el que corre no se use para producción.
 
-## Alcance y uso de IA
-
-El despliegue en la nube es opcional y no forma parte de esta entrega. La exactitud de la prueba original se basa en solo 13 lugares; no demuestra generalización a cualquier campus. El modelo puede discrepar de las etiquetas, especialmente en combinaciones poco representadas.
+## Uso de IA
 
 Se utilizó IA para revisar el repositorio, generar la implementación Flask, el script de exportación, las pruebas y esta documentación. El equipo debe declarar esta participación y revisar el alcance permitido por la consigna. El flujo anterior explica cómo se carga el modelo, se reciben las entradas y se obtiene la predicción.
